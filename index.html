@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TshwaneRide — City of Tshwane Digital Bus Ticketing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===================== AUTH ===================== -->
+<div class="auth-wrap active" id="auth">
+  <div class="auth-promo">
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="brand-name-lg">TshwaneRide</div>
+    <h1>Join your city,<br>one tap away.</h1>
+    <p class="sub">Create an account to buy tickets, top up your wallet, and track your routes across Tshwane.</p>
+    <div class="foot">© 2026 City of Tshwane — Digital Bus Ticketing System</div>
+  </div>
+
+  <div class="auth-card">
+    <div class="auth-card-inner">
+      <div class="auth-toggle">
+        <button class="login-tab active" onclick="showAuth('login')">Log In</button>
+        <button onclick="showAuth('register')">Register</button>
+      </div>
+
+      <!-- Sign in -->
+      <form class="auth-form active" id="form-login" onsubmit="return handleLogin(event)">
+        <h1>Welcome back</h1>
+        <p class="auth-sub">Sign in to buy tickets, reload your wallet and board with a tap.</p>
+        <div id="login-error" class="auth-error"></div>
+        <div class="field-label" style="margin-top:0;">Email or phone number</div>
+        <input class="input" type="text" id="login-email" placeholder="e.g. thabo.mokoena@example.com" required>
+        <div class="field-label">Password</div>
+        <input class="input" type="password" id="login-password" placeholder="Enter your password" required>
+        <div class="auth-row">
+          <label class="check"><input type="checkbox" checked> Remember me</label>
+          <a href="#" class="link">Forgot password?</a>
+        </div>
+        <button class="btn btn-primary btn-full" type="submit" style="margin-top:18px;">Log In</button>
+        <p class="auth-switch">Don't have an account? <a href="#" onclick="showAuth('register');return false;">Register</a></p>
+      </form>
+
+      <!-- Register -->
+      <form class="auth-form" id="form-register" onsubmit="return handleRegister(event)">
+        <h1>Create your account</h1>
+        <p class="auth-sub">It only takes a minute.</p>
+        <div id="register-error" class="auth-error"></div>
+        <div class="field-label" style="margin-top:0;">Full name</div>
+        <input class="input" type="text" id="reg-name" placeholder="e.g. Thabo Mahlangu" required>
+        <div class="field-label">Email or phone number</div>
+        <input class="input" type="text" id="reg-email" placeholder="e.g. 082 123 4567" required>
+        <div class="field-label">Password</div>
+        <input class="input" type="password" id="reg-password" placeholder="Create a password" required minlength="8">
+        <div class="field-label">Confirm password</div>
+        <input class="input" type="password" id="reg-password2" placeholder="Re-enter your password" required minlength="8">
+        <button class="btn btn-primary btn-full" type="submit" style="margin-top:18px;">Create Account</button>
+        <p class="auth-switch">Already have an account? <a href="#" onclick="showAuth('login');return false;">Log In</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== APP ===================== -->
+<div id="app" class="app-shell">
+
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <div class="brand-mark">
+          <img class="icon icon-white" width="18" height="18" src="https://unpkg.com/lucide-static@latest/icons/bus.svg" alt="">
+        </div>
+        <span class="brand-name-text">TshwaneRide</span>
+      </div>
+
+      <nav class="tabs" id="tabs">
+        <button data-tab="home" class="active">Home</button>
+        <button data-tab="buy">Buy Ticket</button>
+        <button data-tab="schedule">Bus Schedule</button>
+        <button data-tab="topup">Top Up Wallet</button>
+        <button data-tab="track">Track Ride</button>
+        <button data-tab="support">Support</button>
+      </nav>
+
+      <div class="account-chip">
+        <button class="avatar" id="avatarBtn" onclick="toggleAccountMenu(event)">
+          <img class="icon icon-white" width="18" height="18" src="https://unpkg.com/lucide-static@latest/icons/user.svg" alt="Account">
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HOME ===================== -->
+    <section class="panel active" id="panel-home">
+      <div class="page-wrap">
+
+        <div class="hero-card">
+          <div>
+            <p class="eyebrow">Live in Tshwane</p>
+            <h1 id="home-greeting">Good afternoon, Thabo.</h1>
+            <p class="desc">Your digital ticket is ready. Show your QR code to the driver, or buy a new ticket before you leave home.</p>
+            <div class="hero-actions">
+              <button class="btn btn-gold" onclick="showTab('buy')">Buy a ticket</button>
+              <button class="btn btn-outline" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);" onclick="showTab('topup')">Top up wallet</button>
+            </div>
+          </div>
+          <div class="wallet-pill">
+            <div class="label">Wallet balance</div>
+            <div class="value" id="home-balance">R 128.00</div>
+            <div class="sub">Enough for 8 single trips</div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Quick actions</h2></div>
+        <div class="grid-4">
+          <div class="quick-card" onclick="showTab('buy')">
+            <div class="quick-icon"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/ticket.svg" alt=""></div>
+            <div class="t">Buy a ticket</div>
+            <div class="d">Single, return or day pass</div>
+          </div>
+          <div class="quick-card" onclick="showTab('topup')">
+            <div class="quick-icon"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/wallet.svg" alt=""></div>
+            <div class="t">Top up wallet</div>
+            <div class="d">Add funds with card or EFT</div>
+          </div>
+          <div class="quick-card" onclick="showTab('track')">
+            <div class="quick-icon"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/navigation.svg" alt=""></div>
+            <div class="t">Track my ride</div>
+            <div class="d">Live location of your bus</div>
+          </div>
+          <div class="quick-card" onclick="showTab('schedule')">
+            <div class="quick-icon"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/calendar-days.svg" alt=""></div>
+            <div class="t">Bus schedule</div>
+            <div class="d">Routes and timetables</div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Recent activity</h2></div>
+        <div class="card">
+          <div class="list-row">
+            <div class="l"><div class="icon-badge"><img class="icon icon-green" width="16" height="16" src="https://unpkg.com/lucide-static@latest/icons/bus.svg" alt=""></div>
+              <div class="meta"><div class="t">Hatfield → CBD</div><div class="s">Today, 07:42 · Single ticket</div></div></div>
+            <div class="amount">– R 15.00</div>
+          </div>
+          <div class="list-row">
+            <div class="l"><div class="icon-badge"><img class="icon icon-green" width="16" height="16" src="https://unpkg.com/lucide-static@latest/icons/wallet.svg" alt=""></div>
+              <div class="meta"><div class="t">Wallet top-up</div><div class="s">Yesterday, 18:05 · Card ending 4021</div></div></div>
+            <div class="amount">+ R 100.00</div>
+          </div>
+          <div class="list-row">
+            <div class="l"><div class="icon-badge"><img class="icon icon-green" width="16" height="16" src="https://unpkg.com/lucide-static@latest/icons/bus.svg" alt=""></div>
+              <div class="meta"><div class="t">Sunnyside → Menlyn</div><div class="s">Mon, 07:38 · Single ticket</div></div></div>
+            <div class="amount tag ok">Paid</div>
+          </div>
+        </div>
+
+        <div class="promo">
+          <div>
+            <div class="t">First time in Tshwane?</div>
+            <div class="s">A Re Yeng trunk routes run through Central, Sunnyside and Hatfield, with feeder routes connecting the surrounding suburbs.</div>
+          </div>
+          <button class="btn btn-outline" onclick="showTab('schedule')">View timetable</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BUY TICKET ===================== -->
+    <section class="panel" id="panel-buy">
+      <div class="page-wrap">
+        <div class="page-header">
+          <div class="sun"></div>
+          <div class="watermark-building"></div>
+          <h1>Buy a Ticket</h1>
+          <p class="sub">Pick a route, choose your fare, and pay securely.</p>
+        </div>
+
+        <div class="search-bar">
+          <img class="icon icon-muted" src="https://unpkg.com/lucide-static@latest/icons/search.svg" alt="">
+          <input type="text" placeholder="Search for a route, e.g. Hatfield to CBD" id="routeSearch">
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div id="routeList"></div>
+          </div>
+
+          <div class="card fare-card">
+            <div class="field-label" style="margin-top:0;">Fare Summary</div>
+            <div class="fare-row"><span>Route</span><b id="fare-route">A12 · Hatfield → CBD</b></div>
+            <div class="fare-row"><span>Fare type</span><b>Single trip</b></div>
+            <div class="fare-row green"><span>Pay with</span><b id="fare-wallet">Wallet (R128.00)</b></div>
+            <div class="fare-total">
+              <span class="l">Total</span>
+              <span class="v" id="fare-total">R 15.00</span>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="confirmPurchase()">Confirm &amp; Pay</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BUS SCHEDULE ===================== -->
+    <section class="panel" id="panel-schedule">
+      <div class="page-wrap">
+        <div class="page-header">
+          <div class="sun"></div>
+          <div class="watermark-building"></div>
+          <h1>Bus Schedule</h1>
+          <p class="sub">Check live and planned departure times for every route.</p>
+        </div>
+
+        <div class="pill-row">
+          <button class="pill active">All Routes</button>
+          <button class="pill">Today</button>
+          <button class="pill">Weekday</button>
+          <button class="pill">Weekend</button>
+        </div>
+
+        <div class="card">
+          <table>
+            <thead><tr><th>Route</th><th>Departs</th><th>Arrives</th><th>Frequency</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Route A12 — Hatfield ↔ CBD</td><td>05:30</td><td>06:10</td><td>Every 15 min</td><td><span class="tag ok">On time</span></td></tr>
+              <tr><td>Route B04 — Sunnyside ↔ Menlyn</td><td>05:45</td><td>06:30</td><td>Every 20 min</td><td><span class="tag ok">On time</span></td></tr>
+              <tr><td>Route C21 — Centurion ↔ Pretoria North</td><td>06:00</td><td>07:05</td><td>Every 25 min</td><td><span class="tag pending">Delayed 5m</span></td></tr>
+              <tr><td>Route D07 — Mamelodi ↔ CBD</td><td>05:15</td><td>06:20</td><td>Every 18 min</td><td><span class="tag ok">On time</span></td></tr>
+              <tr><td>Route E09 — Soshanguve ↔ CBD</td><td>05:00</td><td>06:35</td><td>Every 30 min</td><td><span class="tag ok">On time</span></td></tr>
+              <tr><td>Route F03 — Atteridgeville ↔ CBD</td><td>05:20</td><td>06:15</td><td>Every 20 min</td><td><span class="tag ok">On time</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TOP UP WALLET ===================== -->
+    <section class="panel" id="panel-topup">
+      <div class="page-wrap">
+        <div class="page-header">
+          <div class="sun"></div>
+          <div class="watermark-building"></div>
+          <h1>Top Up Wallet</h1>
+          <p class="sub">Add funds so you're always ready to board.</p>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="balance-card">
+              <div class="label">Current balance</div>
+              <div class="value" id="topup-balance">R 128.00</div>
+            </div>
+
+            <div class="card">
+              <div class="field-label" style="margin-top:0;">Select amount</div>
+              <div class="option-grid" id="amountGrid">
+                <div class="option" data-amount="50">R 50</div>
+                <div class="option selected" data-amount="100">R 100</div>
+                <div class="option" data-amount="200">R 200</div>
+                <div class="option" data-amount="500">R 500</div>
+              </div>
+              <div class="field-label">Or enter a custom amount</div>
+              <input class="input" placeholder="R 0.00" id="customAmount">
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="field-label" style="margin-top:0;">Payment method</div>
+            <div class="pay-methods" id="payMethods">
+              <div class="pm selected" data-pm="card">
+                <span class="pm-radio"></span>
+                <img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/credit-card.svg" alt="">
+                <div class="pm-meta"><div class="t">Debit / Credit Card</div><div class="s">Visa, Mastercard</div></div>
+              </div>
+              <div class="pm" data-pm="eft">
+                <span class="pm-radio"></span>
+                <img class="icon icon-muted" src="https://unpkg.com/lucide-static@latest/icons/landmark.svg" alt="">
+                <div class="pm-meta"><div class="t">Instant EFT</div><div class="s">Pay via your bank app</div></div>
+              </div>
+              <div class="pm" data-pm="cash">
+                <span class="pm-radio"></span>
+                <img class="icon icon-muted" src="https://unpkg.com/lucide-static@latest/icons/banknote.svg" alt="">
+                <div class="pm-meta"><div class="t">Cash at Kiosk</div><div class="s">Top up at a bus depot</div></div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full" style="margin-top:20px;" id="topupBtn" onclick="doTopUp()">Top Up R 100.00</button>
+
+            <div class="toggle-row" style="margin-top:20px;">
+              <div><div class="t">Top up automatically</div><div class="s">Reload R 100 when balance drops below R 20</div></div>
+              <div class="switch" onclick="this.classList.toggle('on')"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TRACK RIDE ===================== -->
+    <section class="panel" id="panel-track">
+      <div class="page-wrap">
+        <div class="page-header">
+          <div class="sun"></div>
+          <div class="watermark-building"></div>
+          <h1>Track Ride</h1>
+          <p class="sub">Live location for your bus, updated in real time.</p>
+        </div>
+
+        <div class="track-grid">
+          <div class="card map-card" style="position:relative;">
+            <div class="live-badge"><span class="live-dot"></span> Live location</div>
+            <img src="https://unpkg.com/lucide-static@latest/icons/map.svg" style="display:none;">
+            <div style="height:420px;background:linear-gradient(135deg,var(--green-50),var(--green-100));display:flex;align-items:center;justify-content:center;">
+              <img class="icon icon-green" style="width:64px;height:64px;" src="https://unpkg.com/lucide-static@latest/icons/map-pin.svg" alt="Route map">
+            </div>
+          </div>
+
+          <div>
+            <div class="card eta-card">
+              <div class="route-h">Route A12 · Hatfield → CBD</div>
+              <div class="next">Next stop: Burnett Street</div>
+              <div class="eta-row"><span class="l">ETA</span><span class="v">4 min</span></div>
+            </div>
+
+            <div class="card" style="margin-top:18px;">
+              <div class="field-label" style="margin-top:0;">Trip Timeline</div>
+              <ul class="timeline">
+                <li><span class="tl-dot done"></span><span class="t">Departed Hatfield Station</span><span class="time">14:02</span></li>
+                <li><span class="tl-dot done"></span><span class="t">Passed Arcadia</span><span class="time">14:11</span></li>
+                <li class="current"><span class="tl-dot current"></span><span class="t">Approaching Burnett Street</span><span class="time">14:16</span></li>
+                <li><span class="tl-dot"></span><span class="t">Arrives CBD Terminal</span><span class="time">14:26</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SUPPORT ===================== -->
+    <section class="panel" id="panel-support">
+      <div class="page-wrap">
+        <div class="page-header">
+          <div class="sun"></div>
+          <div class="watermark-building"></div>
+          <h1>Support</h1>
+          <p class="sub">Reach out any time — we're here to help you get moving.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <div class="icon-wrap"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/bus.svg" alt=""></div>
+            <div class="title">Tshwane Bus Service</div>
+            <div class="info">012 358 0839 / 0840</div>
+          </div>
+          <div class="contact-card">
+            <div class="icon-wrap"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/phone-call.svg" alt=""></div>
+            <div class="title">Call Center (24/7)</div>
+            <div class="info">012 358 9999</div>
+          </div>
+          <div class="contact-card">
+            <div class="icon-wrap"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/life-buoy.svg" alt=""></div>
+            <div class="title">Toll-free Helpline</div>
+            <div class="info">080 111 1556</div>
+          </div>
+          <div class="contact-card">
+            <div class="icon-wrap"><img class="icon icon-green" src="https://unpkg.com/lucide-static@latest/icons/shield-alert.svg" alt=""></div>
+            <div class="title">Emergency</div>
+            <div class="info">107 (Tshwane Emergency)</div>
+          </div>
+        </div>
+
+        <div class="section-title"><h2>Account</h2></div>
+        <div class="card" style="max-width:480px;">
+          <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px;">Signed in as <b id="support-email">thabo.mokoena@example.com</b>.</p>
+          <button class="btn btn-outline danger" onclick="handleLogout()">Log out</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 City of Tshwane Metropolitan Municipality — Digital Bus Ticketing System. All rights reserved.</p>
+  </footer>
+
+</div><!-- /#app -->
+
+<script src="script.js"></script>
+</body>
+</html>
